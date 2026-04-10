@@ -15,37 +15,42 @@ function getHumanChoice() {
 
   return moves[moveIndex - 1];
 }
-
+const battleLog = document.getElementById("battle-log");
+function logBattleResult(content) {
+  const eventLog = document.createElement("p");
+  eventLog.textContent = content;
+  battleLog.appendChild(eventLog);
+}
 function playRound(computerChoice, humanChoice) {
   let playerWon = false;
   // Check for tie
   if (computerChoice == humanChoice) {
-    console.log(`Both players played ${computerChoice}, it's a tie!`);
+    logBattleResult(`Both players played ${computerChoice}, it's a tie!`);
     return;
   }
   if (computerChoice == moves[0]) {
     if (humanChoice == moves[1]) {
-      console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+      logBattleResult(`You win! ${humanChoice} beats ${computerChoice}.`);
       playerWon = true;
     } else {
-      console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+      logBattleResult(`You lose! ${computerChoice} beats ${humanChoice}.`);
       playerWon = false;
     }
   } else if (computerChoice == moves[2]) {
     if (humanChoice == moves[2]) {
-      console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+      logBattleResult(`You win! ${humanChoice} beats ${computerChoice}.`);
       playerWon = true;
     } else {
-      console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+      logBattleResult(`You lose! ${computerChoice} beats ${humanChoice}.`);
       playerWon = false;
     }
   } else {
     //Scissors
     if (humanChoice == moves[0]) {
-      console.log(`You win! ${humanChoice} beats ${computerChoice}.`);
+      logBattleResult(`You win! ${humanChoice} beats ${computerChoice}.`);
       playerWon = true;
     } else {
-      console.log(`You lose! ${computerChoice} beats ${humanChoice}.`);
+      logBattleResult(`You lose! ${computerChoice} beats ${humanChoice}.`);
       playerWon = false;
     }
   }
@@ -56,9 +61,15 @@ function playRound(computerChoice, humanChoice) {
     computerScore++;
   }
 }
-
+const result = document.getElementById("result-score");
 function showScore() {
-  console.log(`Your score: ${playerScore} Computer Score: ${computerScore}`);
+  if (playerScore >= 5) {
+    result.textContent = "Player wins! Refresh for a new game!";
+  } else if (computerScore >= 5) {
+    result.textContent = "Computer wins!  Refresh for a new game!";
+  } else {
+    result.textContent = `Your score: ${playerScore} Computer Score: ${computerScore}`;
+  }
 }
 
 function playGame() {
@@ -67,15 +78,12 @@ function playGame() {
     showScore();
   }
 }
+showScore();
 
-// Generate random move for computer
-
-// Ask user for their move
-
-// Evaluate result
-
-// Show score
-
-// Start new round
-
-playGame();
+//playGame();
+const inputContainer = document.getElementById("selection");
+inputContainer.addEventListener("click", function (event) {
+  if (playerScore >= 5 || computerScore >= 5) return;
+  playRound(getComputerChoice(), event.target.id);
+  showScore();
+});
